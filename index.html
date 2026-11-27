@@ -45,6 +45,8 @@
   .error { display: none; background: #fff4f4; border: 1px solid #f3c2c2; color: #8a1f1f; border-radius: 8px;
            padding: 8px 12px; font-size: 12px; margin-bottom: 10px; }
   .error.visible { display: block; }
+  .cargando { background: #eef2f7; color: var(--texto-2); border-radius: 8px; padding: 8px 12px; font-size: 12px; margin-bottom: 10px; }
+  .cargando[hidden] { display: none; }
 
   /* FullCalendar */
   .fc { --fc-border-color: var(--borde); --fc-today-bg-color: var(--hoy); --fc-page-bg-color: var(--superficie);
@@ -143,6 +145,7 @@
   <div class="grid">
     <main class="tarjeta">
       <div class="error" id="error">No se pudieron cargar los eventos. Se reintentará en un minuto.</div>
+      <div class="cargando" id="cargando">Cargando eventos…</div>
       <nav class="meses" aria-label="Ir a un mes">
         <div class="anio">
           <button type="button" id="anio-ant" aria-label="Año anterior">‹</button>
@@ -155,7 +158,7 @@
     </main>
     <aside class="tarjeta">
       <h2>Próximos eventos</h2>
-      <ul class="proximos" id="proximos"></ul>
+      <ul class="proximos" id="proximos"><li class="vacio">Cargando eventos…</li></ul>
     </aside>
   </div>
 </div>
@@ -249,6 +252,8 @@
     } catch (e) {
       console.error(e);
       document.getElementById('error').classList.add('visible');
+    } finally {
+      document.getElementById('cargando').hidden = true;
     }
   }
 
